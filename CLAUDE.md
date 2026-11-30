@@ -15,7 +15,8 @@ Pharmacy online shop: local Supabase backend, Lovable-generated React frontend, 
 - Admin auth uses anon key + user JWT so RLS applies; never ship the service-role key to a browser.
 
 - Storefront source of truth is Lovable project `fdd00a96-18a2-4bec-8523-609f8e4b512a` (Lovable MCP server `lovable`).
-  Change it via `send_message`, then re-pull only changed files (`get_diff`) into `frontend/`. Keep our Dockerfile/nginx.conf.
+  Change it via `send_message`; Lovable auto-syncs to private repo `tspc198921-source/greenleaf-pharmacy`.
+  Then run `scripts/sync-frontend.ps1` (copies from that repo into `frontend/`, keeps our Dockerfile/nginx.conf/lockfile).
 - Dockerfiles install npm 12.0.2 to match lockfiles written locally; one kaniko container per app in the Jenkinsfile.
 
 ## Working rule
