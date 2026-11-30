@@ -18,6 +18,7 @@ export const ProductList = () => (
     <Datagrid rowClick="edit">
       <ImageField source="image_url" label="Image" sx={{ '& img': { maxWidth: 48, maxHeight: 48 } }} />
       <TextField source="name" />
+      <TextField source="active_ingredient" />
       <ReferenceField source="category_id" reference="categories" />
       <NumberField source="price" options={{ style: 'currency', currency: 'GEL' }} />
       <NumberField source="stock" />
@@ -32,9 +33,18 @@ const ProductForm = () => (
     <TextInput source="name" validate={required()} fullWidth />
     <TextInput source="slug" validate={required()} helperText="URL part, e.g. paracetamol-500" />
     <ReferenceInput source="category_id" reference="categories" />
-    <TextInput source="description" multiline minRows={4} fullWidth />
+    <TextInput source="active_ingredient" fullWidth />
+    <TextInput source="strength" helperText="e.g. 500 mg" />
+    <TextInput source="dosage_form" helperText="e.g. Tablet, Syrup" />
+    <TextInput source="pack_size" helperText="e.g. 20 tablets" />
     <NumberInput source="price" validate={required()} min={0} step={0.01} />
-    <NumberInput source="stock" min={0} defaultValue={0} />
+    <NumberInput source="stock" label="Quantity in stock" min={0} defaultValue={0} />
+    <TextInput source="description" multiline minRows={3} fullWidth />
+    <TextInput source="indications" label="Indications (what it is used for)" multiline minRows={2} fullWidth />
+    <TextInput source="dosage" label="Dosage & administration" multiline minRows={2} fullWidth />
+    <TextInput source="side_effects" multiline minRows={2} fullWidth />
+    <TextInput source="contraindications" multiline minRows={2} fullWidth />
+    <TextInput source="storage" multiline fullWidth />
     <BooleanInput source="requires_prescription" />
     <BooleanInput source="is_active" defaultValue />
     <ImageField source="image_url" label="Current image" />
