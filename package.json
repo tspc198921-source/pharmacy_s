@@ -1,0 +1,22 @@
+{
+  "name": "pharmacy_s",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tspc198921-source/pharmacy_s.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tspc198921-source/pharmacy_s/issues"
+  },
+  "homepage": "https://github.com/tspc198921-source/pharmacy_s#readme",
+  "devDependencies": {
+    "supabase": "^3.4.0"
+  }
+}
