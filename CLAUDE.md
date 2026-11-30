@@ -14,6 +14,10 @@ Pharmacy online shop: local Supabase backend, Lovable-generated React frontend, 
 - Storefront = Lovable; admin panel = react-admin + ra-supabase in `admin/` (NOT Lovable).
 - Admin auth uses anon key + user JWT so RLS applies; never ship the service-role key to a browser.
 
+- Storefront source of truth is Lovable project `fdd00a96-18a2-4bec-8523-609f8e4b512a` (Lovable MCP server `lovable`).
+  Change it via `send_message`, then re-pull only changed files (`get_diff`) into `frontend/`. Keep our Dockerfile/nginx.conf.
+- Dockerfiles install npm 12.0.2 to match lockfiles written locally; one kaniko container per app in the Jenkinsfile.
+
 ## Status (2026-11-30)
-- Done: minikube cluster, Supabase + Jenkins via Helm, schema applied & API-verified in cluster, Jenkinsfile (k8s agents + kaniko).
-- Todo: admin panel app, import Lovable storefront into `frontend/`.
+- Done and verified: minikube; Supabase + Jenkins via Helm; schema; storefront (shop.local) and admin (admin.local)
+  deployed by Jenkins build #8; signup + checkout e2e OK.
