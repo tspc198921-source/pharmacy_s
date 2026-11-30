@@ -19,6 +19,8 @@ export type Product = {
   side_effects: string | null;
   contraindications: string | null;
   storage: string | null;
+  image_credit?: string | null;
+  image_source?: string | null;
 };
 export type OrderStatus = "pending" | "paid" | "shipped" | "cancelled";
 export type Order = {

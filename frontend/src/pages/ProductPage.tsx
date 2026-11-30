@@ -15,7 +15,8 @@ import type { Category, Product } from "@/lib/types";
 
 const PRODUCT_COLUMNS =
   "id,category_id,name,slug,description,price,stock,image_url,requires_prescription,is_active," +
-  "active_ingredient,strength,dosage_form,pack_size,indications,dosage,side_effects,contraindications,storage";
+  "active_ingredient,strength,dosage_form,pack_size,indications,dosage,side_effects,contraindications,storage," +
+  "image_credit,image_source";
 
 const SECTIONS: { key: keyof Product; title: string }[] = [
   { key: "indications", title: "What it is used for" },
@@ -86,7 +87,20 @@ export default function ProductPage() {
       </Link>
 
       <div className="grid gap-6 md:grid-cols-2 md:gap-10">
-        <ProductImage src={p.image_url} alt={p.name} className="aspect-square w-full rounded-2xl border" />
+        <figure className="space-y-1">
+          <ProductImage src={p.image_url} alt={p.name} className="aspect-square w-full rounded-2xl border" />
+          {p.image_url && text(p.image_credit) && (
+            <figcaption className="text-xs text-muted-foreground">
+              {p.image_source ? (
+                <a href={p.image_source} target="_blank" rel="noreferrer noopener" className="hover:underline">
+                  {text(p.image_credit)}
+                </a>
+              ) : (
+                text(p.image_credit)
+              )}
+            </figcaption>
+          )}
+        </figure>
 
         <div className="space-y-5">
           <div className="flex flex-wrap items-center gap-2">
