@@ -1,0 +1,415 @@
+{
+    "paracetamol-500":  {
+                            "file":  "paracetamol-500.jpg",
+                            "title":  "Paracetamol 650.jpg",
+                            "author":  "Dineshkumar Nallaveerappan",
+                            "license":  "CC BY-SA 4.0",
+                            "source":  "https://commons.wikimedia.org/wiki/File:Paracetamol_650.jpg"
+                        },
+    "ibuprofen-400":  {
+                          "file":  "ibuprofen-400.jpg",
+                          "title":  "200mg ibuprofen tablets.jpg",
+                          "author":  "Ragesoss",
+                          "license":  "CC BY-SA 3.0",
+                          "source":  "https://commons.wikimedia.org/wiki/File:200mg_ibuprofen_tablets.jpg"
+                      },
+    "aspirin-500":  {
+                        "file":  "aspirin-500.jpg",
+                        "title":  "Regular strength enteric coated aspirin tablets.jpg",
+                        "author":  "Ragesoss",
+                        "license":  "CC BY-SA 4.0",
+                        "source":  "https://commons.wikimedia.org/wiki/File:Regular_strength_enteric_coated_aspirin_tablets.jpg"
+                    },
+    "naproxen-250":  {
+                         "file":  "naproxen-250.jpg",
+                         "title":  "Naproxen.JPG",
+                         "author":  "Unknown",
+                         "license":  "Public domain",
+                         "source":  "https://commons.wikimedia.org/wiki/File:Naproxen.JPG"
+                     },
+    "tramadol-50":  {
+                        "file":  "tramadol-50.jpg",
+                        "title":  "50 mg Tramadol HCl tablets (generic Ultram) marketed by Amneal Pharmaceuticals.jpg",
+                        "author":  "Rotellam1",
+                        "license":  "CC BY-SA 3.0",
+                        "source":  "https://commons.wikimedia.org/wiki/File:50_mg_Tramadol_HCl_tablets_(generic_Ultram)_marketed_by_Amneal_Pharmaceuticals.jpg"
+                    },
+    "nimesulide-100":  {
+                           "file":  "nimesulide-100.jpg",
+                           "title":  "Nimesulide tablets.jpeg",
+                           "author":  "Pnapora",
+                           "license":  "CC BY-SA 3.0",
+                           "source":  "https://commons.wikimedia.org/wiki/File:Nimesulide_tablets.jpeg"
+                       },
+    "vitamin-c-1000":  {
+                           "file":  "vitamin-c-1000.jpg",
+                           "title":  "Vitamin C Tablets.jpg",
+                           "author":  "Daniel Abugre Anyorigya",
+                           "license":  "CC BY-SA 4.0",
+                           "source":  "https://commons.wikimedia.org/wiki/File:Vitamin_C_Tablets.jpg"
+                       },
+    "vitamin-d3-2000":  {
+                            "file":  "vitamin-d3-2000.jpg",
+                            "title":  "Vitamin D pills.jpg",
+                            "author":  "Mx. Granger",
+                            "license":  "CC0",
+                            "source":  "https://commons.wikimedia.org/wiki/File:Vitamin_D_pills.jpg"
+                        },
+    "vitamin-b12-1000":  {
+                             "file":  "vitamin-b12-1000.jpg",
+                             "title":  "Vitamin B12 capsule.jpg",
+                             "author":  "Ã‰pine",
+                             "license":  "CC0",
+                             "source":  "https://commons.wikimedia.org/wiki/File:Vitamin_B12_capsule.jpg"
+                         },
+    "zinc-25":  {
+                    "file":  "zinc-25.jpg",
+                    "title":  "Zinc pills.jpg",
+                    "author":  "Mx. Granger",
+                    "license":  "CC0",
+                    "source":  "https://commons.wikimedia.org/wiki/File:Zinc_pills.jpg"
+                },
+    "ferrous-sulfate-325":  {
+                                "file":  "ferrous-sulfate-325.jpg",
+                                "title":  "Ð¡Ð¾Ñ€Ð±Ð¸Ñ„ÐµÑ€ Ð´ÑƒÑ€ÑƒÐ»ÐµÑ (Sorbifer durules iron supplement) Egis Hungary 03.jpg",
+                                "author":  "Retired electrician",
+                                "license":  "CC0",
+                                "source":  "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D1%80%D0%B1%D0%B8%D1%84%D0%B5%D1%80_%D0%B4%D1%83%D1%80%D1%83%D0%BB%D0%B5%D1%81_(Sorbifer_durules_iron_supplement)_Egis_Hungary_03.jpg"
+                            },
+    "calcium-d3":  {
+                       "file":  "calcium-d3.jpg",
+                       "title":  "Calcium-Tablets-2007.jpg",
+                       "author":  "Kham Tran - www.khamtran.com",
+                       "license":  "CC BY 3.0",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Calcium-Tablets-2007.jpg"
+                   },
+    "omega-3-1000":  {
+                         "file":  "omega-3-1000.jpg",
+                         "title":  "Omega-3-FettsÃ¤uren als Softgel.jpg",
+                         "author":  "Fitnessrezepte.net [1]",
+                         "license":  "CC BY-SA 4.0",
+                         "source":  "https://commons.wikimedia.org/wiki/File:Omega-3-Fetts%C3%A4uren_als_Softgel.jpg"
+                     },
+    "multivitamin-adult":  {
+                               "file":  "multivitamin-adult.jpg",
+                               "title":  "B vitamin supplement tablets.jpg",
+                               "author":  "Ragesoss",
+                               "license":  "CC BY-SA 3.0",
+                               "source":  "https://commons.wikimedia.org/wiki/File:B_vitamin_supplement_tablets.jpg"
+                           },
+    "acetylcysteine-600":  {
+                               "file":  "acetylcysteine-600.jpg",
+                               "title":  "FLUIMUCIL Zambon.jpg",
+                               "author":  "Syd Storm",
+                               "license":  "CC0",
+                               "source":  "https://commons.wikimedia.org/wiki/File:FLUIMUCIL_Zambon.jpg"
+                           },
+    "dextromethorphan-syrup":  {
+                                   "file":  "dextromethorphan-syrup.jpg",
+                                   "title":  "Dextromethorphan Tablet-15.jpg",
+                                   "author":  "Togabi",
+                                   "license":  "CC BY-SA 4.0",
+                                   "source":  "https://commons.wikimedia.org/wiki/File:Dextromethorphan_Tablet-15.jpg"
+                               },
+    "guaifenesin-syrup":  {
+                              "file":  "guaifenesin-syrup.jpg",
+                              "title":  "Dynatussin Syrup cough medicine4.jpg",
+                              "author":  "Unknown",
+                              "license":  "CC BY-SA 4.0",
+                              "source":  "https://commons.wikimedia.org/wiki/File:Dynatussin_Syrup_cough_medicine4.jpg"
+                          },
+    "sore-throat-lozenges":  {
+                                 "file":  "sore-throat-lozenges.jpg",
+                                 "title":  "Strepsils dichlorobenzyl alcohol amylmetacresolA.jpg",
+                                 "author":  "Unknown",
+                                 "license":  "CC BY-SA 4.0",
+                                 "source":  "https://commons.wikimedia.org/wiki/File:Strepsils_dichlorobenzyl_alcohol_amylmetacresolA.jpg"
+                             },
+    "amoxiclav-875":  {
+                          "file":  "amoxiclav-875.jpg",
+                          "title":  "Generic amoxicillin-clavulanic acid tablets with 875mg amoxicillin.jpg",
+                          "author":  "Sage Ross",
+                          "license":  "CC BY-SA 3.0",
+                          "source":  "https://commons.wikimedia.org/wiki/File:Generic_amoxicillin-clavulanic_acid_tablets_with_875mg_amoxicillin.jpg"
+                      },
+    "azithromycin-500":  {
+                             "file":  "azithromycin-500.jpg",
+                             "title":  "Sumamed tablete 091208.jpg",
+                             "author":  "Roberta F.",
+                             "license":  "CC BY-SA 3.0",
+                             "source":  "https://commons.wikimedia.org/wiki/File:Sumamed_tablete_091208.jpg"
+                         },
+    "clarithromycin-500":  {
+                               "file":  "clarithromycin-500.jpg",
+                               "title":  "Clarithromycin caplets.jpg",
+                               "author":  "WODUP",
+                               "license":  "Public domain",
+                               "source":  "https://commons.wikimedia.org/wiki/File:Clarithromycin_caplets.jpg"
+                           },
+    "doxycycline-100":  {
+                            "file":  "doxycycline-100.jpg",
+                            "title":  "Doxycycline 100mg capsules.jpg",
+                            "author":  "Myself (Shorelander)",
+                            "license":  "CC BY 2.5",
+                            "source":  "https://commons.wikimedia.org/wiki/File:Doxycycline_100mg_capsules.jpg"
+                        },
+    "cefuroxime-500":  {
+                           "file":  "cefuroxime-500.jpg",
+                           "title":  "Zinnat.jpg",
+                           "author":  "Pitel from Brno",
+                           "license":  "CC BY-SA 2.0",
+                           "source":  "https://commons.wikimedia.org/wiki/File:Zinnat.jpg"
+                       },
+    "metronidazole-250":  {
+                              "file":  "metronidazole-250.jpg",
+                              "title":  "20120127-MetronidazoleTablets-from-TKOH-SDC13824.JPG",
+                              "author":  "Tomchiukc",
+                              "license":  "CC BY-SA 3.0",
+                              "source":  "https://commons.wikimedia.org/wiki/File:20120127-MetronidazoleTablets-from-TKOH-SDC13824.JPG"
+                          },
+    "amlodipine-5":  {
+                         "file":  "amlodipine-5.jpg",
+                         "title":  "Norvasc Amlodipine.jpg",
+                         "author":  "Kimivanil",
+                         "license":  "CC BY-SA 4.0",
+                         "source":  "https://commons.wikimedia.org/wiki/File:Norvasc_Amlodipine.jpg"
+                     },
+    "losartan-50":  {
+                        "file":  "losartan-50.jpg",
+                        "title":  "000771lg Cozaar 100 MG Oral Tablet.jpg",
+                        "author":  "Unknown NLM photographer",
+                        "license":  "Public domain",
+                        "source":  "https://commons.wikimedia.org/wiki/File:000771lg_Cozaar_100_MG_Oral_Tablet.jpg"
+                    },
+    "valsartan-80":  {
+                         "file":  "valsartan-80.jpg",
+                         "title":  "Diovan 160 mg.jpg",
+                         "author":  "George Shuklin",
+                         "license":  "CC BY-SA 1.0",
+                         "source":  "https://commons.wikimedia.org/wiki/File:Diovan_160_mg.jpg"
+                     },
+    "bisoprolol-5":  {
+                         "file":  "bisoprolol-5.jpg",
+                         "title":  "Concor Sales In China.jpg",
+                         "author":  "Skirtick",
+                         "license":  "CC BY-SA 4.0",
+                         "source":  "https://commons.wikimedia.org/wiki/File:Concor_Sales_In_China.jpg"
+                     },
+    "metoprolol-50":  {
+                          "file":  "metoprolol-50.jpg",
+                          "title":  "Metoprolol.jpg",
+                          "author":  "NoGo",
+                          "license":  "CC BY-SA 3.0",
+                          "source":  "https://commons.wikimedia.org/wiki/File:Metoprolol.jpg"
+                      },
+    "atorvastatin-20":  {
+                            "file":  "atorvastatin-20.jpg",
+                            "title":  "Atorvastatin40mg.jpg",
+                            "author":  "Panthro (talk)",
+                            "license":  "CC BY-SA 3.0",
+                            "source":  "https://commons.wikimedia.org/wiki/File:Atorvastatin40mg.jpg"
+                        },
+    "rosuvastatin-10":  {
+                            "file":  "rosuvastatin-10.jpg",
+                            "title":  "Crestor Tablets (rosuvastatin).jpg",
+                            "author":  "Mk2010",
+                            "license":  "CC BY-SA 4.0",
+                            "source":  "https://commons.wikimedia.org/wiki/File:Crestor_Tablets_(rosuvastatin).jpg"
+                        },
+    "clopidogrel-75":  {
+                           "file":  "clopidogrel-75.jpg",
+                           "title":  "Clopidogrel 1.jpg",
+                           "author":  "Mx. Granger",
+                           "license":  "CC0",
+                           "source":  "https://commons.wikimedia.org/wiki/File:Clopidogrel_1.jpg"
+                       },
+    "furosemide-40":  {
+                          "file":  "furosemide-40.jpg",
+                          "title":  "Furosemide for veterinary use.jpg",
+                          "author":  "Mx. Granger",
+                          "license":  "CC0",
+                          "source":  "https://commons.wikimedia.org/wiki/File:Furosemide_for_veterinary_use.jpg"
+                      },
+    "aspirin-75":  {
+                       "file":  "aspirin-75.jpg",
+                       "title":  "Regular strength enteric coated aspirin tablets.jpg",
+                       "author":  "Ragesoss",
+                       "license":  "CC BY-SA 4.0",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Regular_strength_enteric_coated_aspirin_tablets.jpg"
+                   },
+    "omeprazole-20":  {
+                          "file":  "omeprazole-20.jpg",
+                          "title":  "Omeprazole 10mg UK.jpg",
+                          "author":  "Siufaiho (talk).",
+                          "license":  "Public domain",
+                          "source":  "https://commons.wikimedia.org/wiki/File:Omeprazole_10mg_UK.jpg"
+                      },
+    "loperamide-2":  {
+                         "file":  "loperamide-2.jpg",
+                         "title":  "Ð›Ð¾Ð¿ÐµÑ€Ð°Ð¼Ð¸Ð´ - ÐÐºÑ€Ð¸Ñ…Ð¸Ð½.jpg",
+                         "author":  "Schekinov Alexey Victorovich",
+                         "license":  "CC BY-SA 4.0",
+                         "source":  "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D0%BC%D0%B8%D0%B4_-_%D0%90%D0%BA%D1%80%D0%B8%D1%85%D0%B8%D0%BD.jpg"
+                     },
+    "simethicone-40":  {
+                           "file":  "simethicone-40.jpg",
+                           "title":  "Simethiconetablets.jpg",
+                           "author":  "Badagnani (talk)",
+                           "license":  "CC BY-SA 3.0",
+                           "source":  "https://commons.wikimedia.org/wiki/File:Simethiconetablets.jpg"
+                       },
+    "lactulose-syrup":  {
+                            "file":  "lactulose-syrup.jpg",
+                            "title":  "Duphalac 200 ml.jpg",
+                            "author":  "Pavel DuÅ¡ek",
+                            "license":  "CC BY-SA 4.0",
+                            "source":  "https://commons.wikimedia.org/wiki/File:Duphalac_200_ml.jpg"
+                        },
+    "diosmectite-3g":  {
+                           "file":  "diosmectite-3g.jpg",
+                           "title":  "èˆ’è…¹é”(Smecta).jpg",
+                           "author":  "R1235613",
+                           "license":  "CC BY-SA 4.0",
+                           "source":  "https://commons.wikimedia.org/wiki/File:%E8%88%92%E8%85%B9%E9%81%94(Smecta).jpg"
+                       },
+    "cetirizine-10":  {
+                          "file":  "cetirizine-10.jpg",
+                          "title":  "Cetirizine10.JPG",
+                          "author":  "Kristoferb (talk)",
+                          "license":  "CC BY-SA 3.0",
+                          "source":  "https://commons.wikimedia.org/wiki/File:Cetirizine10.JPG"
+                      },
+    "desloratadine-5":  {
+                            "file":  "desloratadine-5.jpg",
+                            "title":  "Aerius 2,5 mg tbl.jpg",
+                            "author":  "Tomino de WS",
+                            "license":  "CC BY-SA 4.0",
+                            "source":  "https://commons.wikimedia.org/wiki/File:Aerius_2,5_mg_tbl.jpg"
+                        },
+    "metformin-850":  {
+                          "file":  "metformin-850.jpg",
+                          "title":  "Metformin 500mg Tablets.jpg",
+                          "author":  "User:Ash",
+                          "license":  "Public domain",
+                          "source":  "https://commons.wikimedia.org/wiki/File:Metformin_500mg_Tablets.jpg"
+                      },
+    "sitagliptin-100":  {
+                            "file":  "sitagliptin-100.jpg",
+                            "title":  "Januvia sitagliptin.jpg",
+                            "author":  "Kimivanil",
+                            "license":  "CC BY-SA 4.0",
+                            "source":  "https://commons.wikimedia.org/wiki/File:Januvia_sitagliptin.jpg"
+                        },
+    "salbutamol-inhaler":  {
+                               "file":  "salbutamol-inhaler.jpg",
+                               "title":  "Ventolin CFC.JPG",
+                               "author":  "Pokrajac",
+                               "license":  "CC BY-SA 3.0",
+                               "source":  "https://commons.wikimedia.org/wiki/File:Ventolin_CFC.JPG"
+                           },
+    "budesonide-formoterol":  {
+                                  "file":  "budesonide-formoterol.jpg",
+                                  "title":  "Symbicort image.jpg",
+                                  "author":  "One Salient Oversight at English Wikipedia",
+                                  "license":  "Public domain",
+                                  "source":  "https://commons.wikimedia.org/wiki/File:Symbicort_image.jpg"
+                              },
+    "beclometasone-inhaler":  {
+                                  "file":  "beclometasone-inhaler.jpg",
+                                  "title":  "Klenil.JPG",
+                                  "author":  "Chiesi; photo - ÐÑ€Ð¼Ð¾Ð½Ð´",
+                                  "license":  "Public domain",
+                                  "source":  "https://commons.wikimedia.org/wiki/File:Klenil.JPG"
+                              },
+    "hydrocortisone-cream-1":  {
+                                   "file":  "hydrocortisone-cream-1.jpg",
+                                   "title":  "Tube of hydrocortisone cream.jpg",
+                                   "author":  "Father Goose",
+                                   "license":  "CC BY-SA 4.0",
+                                   "source":  "https://commons.wikimedia.org/wiki/File:Tube_of_hydrocortisone_cream.jpg"
+                               },
+    "clotrimazole-cream-1":  {
+                                 "file":  "clotrimazole-cream-1.jpg",
+                                 "title":  "Europharm Lab Clotrimazole Cream Antimycotic Drug.jpg",
+                                 "author":  "Watswang",
+                                 "license":  "CC BY-SA 3.0",
+                                 "source":  "https://commons.wikimedia.org/wiki/File:Europharm_Lab_Clotrimazole_Cream_Antimycotic_Drug.jpg"
+                             },
+    "escitalopram-10":  {
+                            "file":  "escitalopram-10.jpg",
+                            "title":  "Lexapro pills.jpg",
+                            "author":  "Tom Varco",
+                            "license":  "CC BY-SA 3.0",
+                            "source":  "https://commons.wikimedia.org/wiki/File:Lexapro_pills.jpg"
+                        },
+    "gabapentin-300":  {
+                           "file":  "gabapentin-300.jpg",
+                           "title":  "Gabapentin Orion bottle.jpg",
+                           "author":  "W.carter",
+                           "license":  "CC BY-SA 4.0",
+                           "source":  "https://commons.wikimedia.org/wiki/File:Gabapentin_Orion_bottle.jpg"
+                       },
+    "melatonin-3":  {
+                        "file":  "melatonin-3.jpg",
+                        "title":  "Walgreens Melatonin-2010-20-07.jpg",
+                        "author":  "Walgreens_Melatonin.jpg: Ged Carroll from London mostly, UK derivative work: Zoohouse (talk)",
+                        "license":  "CC BY 2.0",
+                        "source":  "https://commons.wikimedia.org/wiki/File:Walgreens_Melatonin-2010-20-07.jpg"
+                    },
+    "oseltamivir-75":  {
+                           "file":  "oseltamivir-75.jpg",
+                           "title":  "Oseltamivir.jpg",
+                           "author":  "Stefankroon",
+                           "license":  "CC BY-SA 3.0",
+                           "source":  "https://commons.wikimedia.org/wiki/File:Oseltamivir.jpg"
+                       },
+    "aciclovir-400":  {
+                          "file":  "aciclovir-400.jpg",
+                          "title":  "Pile of round aciclovir tablets.jpg",
+                          "author":  "Sage Ross",
+                          "license":  "CC BY-SA 3.0",
+                          "source":  "https://commons.wikimedia.org/wiki/File:Pile_of_round_aciclovir_tablets.jpg"
+                      },
+    "fluconazole-150":  {
+                            "file":  "fluconazole-150.jpg",
+                            "title":  "Fluconazole.jpg",
+                            "author":  "Schekinov Alexey Victorovich",
+                            "license":  "CC BY-SA 4.0",
+                            "source":  "https://commons.wikimedia.org/wiki/File:Fluconazole.jpg"
+                        },
+    "artificial-tears":  {
+                             "file":  "artificial-tears.jpg",
+                             "title":  "Artificial tears brands.jpg",
+                             "author":  "Abelani at English Wikipedia",
+                             "license":  "Public domain",
+                             "source":  "https://commons.wikimedia.org/wiki/File:Artificial_tears_brands.jpg"
+                         },
+    "tobramycin-eye-drops":  {
+                                 "file":  "tobramycin-eye-drops.jpg",
+                                 "title":  "Tobrex 5 ml-15 mg sol.jpg",
+                                 "author":  "Tomino de WS",
+                                 "license":  "CC BY-SA 4.0",
+                                 "source":  "https://commons.wikimedia.org/wiki/File:Tobrex_5_ml-15_mg_sol.jpg"
+                             },
+    "sildenafil-50":  {
+                          "file":  "sildenafil-50.jpg",
+                          "title":  "Sildenafil 100 milligram tablets - (prescription in the European Union) - Transgender shows the four-pack of 100 milligrams of tablet - Image 001.jpg",
+                          "author":  "Lupus in Saxonia",
+                          "license":  "CC BY-SA 4.0",
+                          "source":  "https://commons.wikimedia.org/wiki/File:Sildenafil_100_milligram_tablets_-_(prescription_in_the_European_Union)_-_Transgender_shows_the_four-pack_of_100_milligrams_of_tablet_-_Image_001.jpg"
+                      },
+    "nitrofurantoin-100":  {
+                               "file":  "nitrofurantoin-100.jpg",
+                               "title":  "Nitrofurantoin.JPG",
+                               "author":  "Kristoferb (talk)",
+                               "license":  "CC BY-SA 3.0",
+                               "source":  "https://commons.wikimedia.org/wiki/File:Nitrofurantoin.JPG"
+                           },
+    "levothyroxine-50":  {
+                             "file":  "levothyroxine-50.jpg",
+                             "title":  "Levothyroxine 25mcg Tablets.jpg",
+                             "author":  "User:Ash",
+                             "license":  "Public domain",
+                             "source":  "https://commons.wikimedia.org/wiki/File:Levothyroxine_25mcg_Tablets.jpg"
+                         }
+}

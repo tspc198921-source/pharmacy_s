@@ -70,6 +70,18 @@ spec:
       }
     }
 
+    stage('Product photos') {
+      when { expression { fileExists('supabase/seed-images/credits.json') } }
+      steps {
+        // Uploads seed photos to Supabase Storage and links them to products (idempotent).
+        sh '''#!/bin/sh -e
+          SUPABASE_API_URL=http://supabase-supabase-kong.supabase.svc.cluster.local:8000 \
+          SUPABASE_PUBLIC_URL="$VITE_SUPABASE_URL" \
+            node scripts/upload-medicine-images.mjs
+        '''
+      }
+    }
+
     stage('Build images') {
       steps {
         script {
