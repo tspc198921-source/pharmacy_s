@@ -8,6 +8,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ProductCard } from "@/components/ProductCard";
 import { supabase } from "@/lib/supabase";
 import type { Category, Product } from "@/lib/types";
+import { searchFilter } from "@/lib/catalog-utils";
+
+const PAGE_SIZE = 1000;
 
 export default function Home() {
   const [params, setParams] = useSearchParams();
@@ -33,15 +36,38 @@ export default function Home() {
 
   useEffect(() => {
     setProducts(null);
-    let query = supabase.from("products").select("*").eq("is_active", true).order("name");
     const cat = categories.find((c) => c.slug === category);
-    if (category && cat) query = query.eq("category_id", cat.id);
-    if (q) query = query.ilike("name", `%${q}%`);
     if (category && !cat && categories.length === 0) return;
-    query.then(({ data, error }) => {
-      if (error) toast.error("Could not load products", { description: error.message });
-      setProducts((data as Product[]) ?? []);
-    });
+    let cancelled = false;
+    (async () => {
+      // Load every matching product, page by page, so a server row cap never cuts the catalog short.
+      const all: Product[] = [];
+      for (;;) {
+        let query = supabase
+          .from("products")
+          .select("*", { count: "exact" })
+          .eq("is_active", true)
+          .order("name")
+          .order("id")
+          .range(all.length, all.length + PAGE_SIZE - 1);
+        if (cat) query = query.eq("category_id", cat.id);
+        const filter = searchFilter(q);
+        if (filter) query = query.or(filter);
+        const { data, error, count } = await query;
+        if (cancelled) return;
+        if (error) {
+          toast.error("Could not load products", { description: error.message });
+          break;
+        }
+        const rows = (data as Product[]) ?? [];
+        all.push(...rows);
+        if (rows.length === 0 || all.length >= (count ?? 0)) break;
+      }
+      setProducts(all);
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [category, q, categories]);
 
   const pick = (slug: string) => {
@@ -65,7 +91,7 @@ export default function Home() {
       <section className="space-y-4" aria-label="Filters">
         <div className="relative max-w-md">
           <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
-          <Input type="search" aria-label="Search products" placeholder="Search products…" className="pl-9" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <Input type="search" aria-label="Search products" placeholder="Search by name or active ingredient…" className="pl-9" value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Categories">
           <Button size="sm" variant={category === "" ? "default" : "outline"} aria-pressed={category === ""} onClick={() => pick("")}>All</Button>

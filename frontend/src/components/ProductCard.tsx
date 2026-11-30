@@ -6,11 +6,13 @@ import { Button } from "@/components/ui/button";
 import { ProductImage } from "./ProductImage";
 import { useCart } from "@/lib/cart";
 import { formatGEL } from "@/lib/cart-utils";
+import { medicineSubtitle } from "@/lib/catalog-utils";
 import type { Product } from "@/lib/types";
 
 export function ProductCard({ p }: { p: Product }) {
   const { add } = useCart();
   const out = p.stock <= 0;
+  const subtitle = medicineSubtitle(p);
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-md">
       <Link to={`/product/${p.slug}`} className="relative block">
@@ -24,6 +26,8 @@ export function ProductCard({ p }: { p: Product }) {
         <Link to={`/product/${p.slug}`} className="line-clamp-2 font-medium hover:text-primary">
           {p.name}
         </Link>
+        {subtitle && <p className="line-clamp-2 text-sm text-muted-foreground">{subtitle}</p>}
+        <p className={`text-xs ${out ? "text-destructive" : "text-muted-foreground"}`}>{out ? "Out of stock" : `In stock: ${p.stock}`}</p>
         <div className="mt-auto flex items-center justify-between gap-2">
           <span className="text-lg font-semibold text-primary">{formatGEL(p.price)}</span>
           <Button

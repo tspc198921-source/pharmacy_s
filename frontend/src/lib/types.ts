@@ -10,6 +10,15 @@ export type Product = {
   image_url: string | null;
   requires_prescription: boolean;
   is_active: boolean;
+  active_ingredient: string | null;
+  strength: string | null;
+  dosage_form: string | null;
+  pack_size: string | null;
+  indications: string | null;
+  dosage: string | null;
+  side_effects: string | null;
+  contraindications: string | null;
+  storage: string | null;
 };
 export type OrderStatus = "pending" | "paid" | "shipped" | "cancelled";
 export type Order = {
