@@ -1,0 +1,60 @@
+# Helm values for jenkins/jenkins (chart 5.14.x) running inside minikube.
+# Install:  helm upgrade --install jenkins jenkins/jenkins -n jenkins -f k8s/jenkins/values.yaml
+controller:
+  admin:
+    existingSecret: jenkins-admin        # keys: jenkins-admin-user, jenkins-admin-password
+    userKey: jenkins-admin-user
+    passwordKey: jenkins-admin-password
+  serviceType: ClusterIP
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    hostName: jenkins.local
+  jenkinsUrl: http://jenkins.local
+  resources:
+    requests: { cpu: 250m, memory: 1Gi }
+    limits:   { cpu: "2",  memory: 3Gi }
+  installPlugins:
+    - kubernetes
+    - workflow-aggregator
+    - git
+    - configuration-as-code
+    - job-dsl
+    - credentials-binding
+    - timestamper
+    - pipeline-stage-view
+  JCasC:
+    defaultConfig: true
+    configScripts:
+      pharmacy-job: |
+        jobs:
+          - script: >
+              pipelineJob('pharmacy-shop') {
+                description('Build & deploy the pharmacy shop into minikube')
+                properties { pipelineTriggers { triggers { pollSCM { scmpoll_spec('H/2 * * * *') } } } }
+                definition {
+                  cpsScm {
+                    scm {
+                      git {
+                        remote { url('https://github.com/tspc198921-source/pharmacy_s.git') }
+                        branch('*/main')
+                      }
+                    }
+                    scriptPath('Jenkinsfile')
+                    lightweight(true)
+                  }
+                }
+              }
+
+persistence:
+  enabled: true
+  size: 8Gi
+
+# Lets pipeline agent pods run kubectl against the cluster.
+serviceAccountAgent:
+  create: true
+  name: jenkins-agent
+
+agent:
+  enabled: true
+  serviceAccount: jenkins-agent

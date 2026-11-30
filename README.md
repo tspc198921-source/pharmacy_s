@@ -2,33 +2,63 @@
 
 Small online pharmacy: product catalog, cart & checkout, registration/login, and an admin panel
 for managing products (descriptions, images, stock), categories and orders.
+**Everything runs inside minikube.**
 
-| Part      | Tech                                                           |
-|-----------|----------------------------------------------------------------|
-| Backend   | Supabase (local): Postgres, Auth, Storage, RLS, REST           |
-| Frontend  | React + Vite (generated with Lovable) → nginx container        |
-| Runtime   | minikube (Kubernetes)                                          |
-| CI/CD     | Jenkins (`Jenkinsfile`)                                        |
+| Part        | Tech                                                         | In cluster (namespace)        | URL                    |
+|-------------|--------------------------------------------------------------|-------------------------------|------------------------|
+| Backend     | Supabase (Helm `supabase/supabase`): Postgres, Auth, Storage | `supabase`                    | http://supabase.local  |
+| Storefront  | React + Vite, generated with Lovable → nginx                 | `pharmacy` / pharmacy-frontend | http://shop.local      |
+| Admin panel | react-admin + ra-supabase → nginx                            | `pharmacy` / pharmacy-admin    | http://admin.local     |
+| CI/CD       | Jenkins (Helm `jenkins/jenkins`), Kubernetes agents, Kaniko  | `jenkins`                     | http://jenkins.local   |
+| Images      | minikube `registry` addon                                    | `kube-system`                 | —                      |
 
 ## Layout
 
 ```
-supabase/migrations/   database schema, RLS policies, storage bucket, place_order()
-supabase/seed.sql      demo categories & products
-frontend/              Lovable app + Dockerfile + nginx.conf
-k8s/                   Kubernetes manifests
-docs/lovable-prompt.md prompt used to generate the frontend
-Jenkinsfile            pipeline: migrations → build → image → deploy
+supabase/migrations/     database schema, RLS, storage bucket, place_order()
+supabase/seed.sql        demo categories & products
+frontend/                storefront (Lovable) + Dockerfile + nginx.conf
+admin/                   admin panel (react-admin)
+k8s/apps/                Deployment/Service/Ingress per app (IMAGE filled in by Jenkins)
+k8s/supabase/            Helm values (secrets.values.yaml is generated, gitignored)
+k8s/jenkins/             Helm values (job defined via JCasC) + RBAC for agents
+scripts/                 helper scripts
+docs/lovable-prompt.md   prompt used to generate the storefront
+Jenkinsfile              migrations → kaniko build → deploy
 ```
 
-## Local development
+## Cluster setup (one time)
 
 ```powershell
-npm ci
-npx supabase start          # Studio: http://127.0.0.1:54323  API: http://127.0.0.1:54321
-npx supabase db reset       # re-apply migrations + seed
-npx supabase status         # show keys / URLs
+minikube start --driver=docker --cpus=6 --memory=16g --disk-size=60g --addons=ingress,registry,metrics-server
+helm repo add jenkins https://charts.jenkins.io
+helm repo add supabase https://supabase-community.github.io/supabase-kubernetes
+
+# Supabase
+node scripts/gen-supabase-secrets.mjs
+helm upgrade --install supabase supabase/supabase -n supabase --create-namespace `
+  -f k8s/supabase/values.yaml -f k8s/supabase/secrets.values.yaml
+
+# Jenkins (admin password in secret jenkins/jenkins-admin)
+kubectl create namespace jenkins
+kubectl -n jenkins create secret generic jenkins-admin --from-literal=jenkins-admin-user=admin --from-literal=jenkins-admin-password=<pw>
+kubectl -n jenkins create secret generic pharmacy-ci `
+  --from-literal=SUPABASE_DB_URL=postgresql://postgres:<db pw>@supabase-supabase-db.supabase.svc.cluster.local:5432/postgres `
+  --from-literal=VITE_SUPABASE_URL=http://supabase.local `
+  --from-literal=VITE_SUPABASE_PUBLISHABLE_KEY=<anon key>
+helm upgrade --install jenkins jenkins/jenkins -n jenkins -f k8s/jenkins/values.yaml
+kubectl apply -f k8s/jenkins/rbac.yaml
 ```
+
+## Accessing the apps
+
+Run `minikube tunnel` (keep it open) and add to `C:\Windows\System32\drivers\etc\hosts`:
+
+```
+127.0.0.1 shop.local admin.local supabase.local jenkins.local
+```
+
+Supabase Studio: `kubectl -n supabase port-forward svc/supabase-supabase-studio 3000` → http://localhost:3000
 
 Make a user an admin (after they register), in Studio's SQL editor:
 
@@ -36,13 +66,13 @@ Make a user an admin (after they register), in Studio's SQL editor:
 update public.profiles set role = 'admin' where email = 'you@example.com';
 ```
 
-Emails sent by Auth (confirmation etc.) are visible in Mailpit: http://127.0.0.1:54324
+## Deploy flow
 
-## Deploy
+Jenkins job `pharmacy-shop` polls `main` every 2 minutes. Each build runs in an agent pod:
+1. `supabase db push` against the in-cluster Postgres
+2. Kaniko builds `frontend/` and `admin/` (if present) → `registry.kube-system.svc.cluster.local`
+3. `kubectl apply` + rollout in namespace `pharmacy`
 
-Jenkins runs the `Jenkinsfile` on every push to `main`:
-1. `supabase db push` — applies new migrations
-2. builds the frontend Docker image and loads it into minikube
-3. `kubectl apply` + rolling update in namespace `pharmacy`
+## Local dev (optional, outside the cluster)
 
-Open the site: `minikube service -n pharmacy pharmacy-frontend --url`
+`npx supabase start` runs a throw-away Supabase in Docker for quick schema experiments.

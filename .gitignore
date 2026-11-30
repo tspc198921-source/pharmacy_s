@@ -5,3 +5,4 @@ dist/
 !.env.example
 *.log
 .DS_Store
+k8s/supabase/secrets.values.yaml

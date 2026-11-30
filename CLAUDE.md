@@ -9,7 +9,11 @@ Pharmacy online shop: local Supabase backend, Lovable-generated React frontend, 
 - Frontend is generated in Lovable (prompt: `docs/lovable-prompt.md`), not hand-written — keep edits minimal.
 - Env vars for frontend: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`.
 
+- EVERYTHING runs inside minikube (Supabase, Jenkins, apps). See README for namespaces/URLs.
+- Never commit `k8s/supabase/secrets.values.yaml`; CI secrets live in k8s secret `jenkins/pharmacy-ci`.
+- Storefront = Lovable; admin panel = react-admin + ra-supabase in `admin/` (NOT Lovable).
+- Admin auth uses anon key + user JWT so RLS applies; never ship the service-role key to a browser.
+
 ## Status (2026-11-30)
-- Done: schema/RLS/storage/seed (verified via API), Jenkinsfile, k8s manifest, frontend Dockerfile.
-- Todo: import Lovable frontend into `frontend/`, install minikube, install Jenkins + credentials
-  (`supabase-db-url`, `supabase-publishable-key`) and a job on `main`.
+- Done: minikube cluster, Supabase + Jenkins via Helm, schema applied & API-verified in cluster, Jenkinsfile (k8s agents + kaniko).
+- Todo: admin panel app, import Lovable storefront into `frontend/`.

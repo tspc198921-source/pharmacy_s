@@ -1,0 +1,47 @@
+# Admin panel (react-admin + ra-supabase). IMAGE is substituted by the Jenkinsfile.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pharmacy-admin
+  namespace: pharmacy
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: pharmacy-admin }
+  template:
+    metadata:
+      labels: { app: pharmacy-admin }
+    spec:
+      containers:
+        - name: web
+          image: IMAGE
+          ports: [{ containerPort: 80 }]
+          readinessProbe: { httpGet: { path: /healthz, port: 80 } }
+          livenessProbe:  { httpGet: { path: /healthz, port: 80 } }
+          resources:
+            requests: { cpu: 50m, memory: 32Mi }
+            limits:   { cpu: 250m, memory: 128Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pharmacy-admin
+  namespace: pharmacy
+spec:
+  selector: { app: pharmacy-admin }
+  ports: [{ port: 80, targetPort: 80 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pharmacy-admin
+  namespace: pharmacy
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: admin.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: pharmacy-admin, port: { number: 80 } } }

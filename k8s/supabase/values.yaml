@@ -1,0 +1,28 @@
+# Helm values for supabase/supabase (chart 0.8.x) inside minikube.
+# Secrets live in secrets.values.yaml (gitignored, from scripts/gen-supabase-secrets.mjs).
+# Install:
+#   helm upgrade --install supabase supabase/supabase -n supabase --create-namespace \
+#     -f k8s/supabase/values.yaml -f k8s/supabase/secrets.values.yaml
+deployment:
+  functions:
+    enabled: true       # chart 0.8.0: Studio mounts the functions PVC, so this must stay on
+  imgproxy:
+    enabled: false
+  realtime:
+    enabled: true
+
+persistence:
+  db:
+    size: 5Gi
+  storage:
+    size: 5Gi           # product images
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations: {}       # chart default rewrite-target "/" would collapse every path to "/"
+  hosts:
+    - host: supabase.local
+      paths:
+        - path: /
+          pathType: Prefix

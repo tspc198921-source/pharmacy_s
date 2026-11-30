@@ -23,12 +23,9 @@ Pages:
 4. **Auth** — Register (email, password, full name stored in user metadata `full_name`), Login, Logout,
    using Supabase Auth. Show the user menu in the header.
 5. **My orders** — list of the user's orders with items.
-6. **Admin panel** `/admin` — only visible/accessible when `profiles.role = 'admin'`:
-   - Products table with create / edit / delete, toggle active, edit description, price, stock, category.
-   - Image upload to bucket `product-images` (path `products/<uuid>.<ext>`), save the public URL into `image_url`,
-     with preview and replace.
-   - Categories CRUD.
-   - Orders list with status change.
+
+Do NOT build any admin pages — admin is a separate app. Product images are plain public URLs in `image_url`
+(show a placeholder when empty).
 
 Design: green/white pharmacy look, responsive, accessible, loading skeletons, toast notifications.
 Keep the build output in `dist` (`npm run build`) and include an ESLint config.

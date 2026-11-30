@@ -1,80 +1,107 @@
-// CI/CD for the pharmacy shop.
-// Agent requirements: node 22, docker, kubectl, minikube (running), and access to the local Supabase DB.
+// CI/CD for the pharmacy shop - everything runs inside minikube.
+// Jenkins (namespace jenkins) starts a throw-away agent pod per build:
+//   node    -> supabase CLI: applies supabase/migrations to the in-cluster Postgres
+//   kaniko  -> builds app images and pushes them to the minikube registry addon
+//   kubectl -> deploys k8s/apps/<app>.yaml into namespace "pharmacy"
+// Secrets come from k8s secret "pharmacy-ci" in namespace jenkins (see k8s/README.md).
+
+def APPS = ['frontend', 'admin']   // folders with a Dockerfile; skipped until they exist
+
 pipeline {
-  agent any
+  agent {
+    kubernetes {
+      serviceAccount 'jenkins-agent'
+      defaultContainer 'node'
+      yaml '''
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+    - name: node
+      image: node:22-bookworm-slim
+      command: ["sleep"]
+      args: ["infinity"]
+      envFrom:
+        - secretRef:
+            name: pharmacy-ci
+    - name: kaniko
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug
+      command: ["sleep"]
+      args: ["infinity"]
+      envFrom:
+        - secretRef:
+            name: pharmacy-ci
+    - name: kubectl
+      image: alpine/k8s:1.33.4
+      command: ["sleep"]
+      args: ["infinity"]
+'''
+    }
+  }
 
   environment {
-    IMAGE        = "pharmacy-frontend:${env.BUILD_NUMBER}"
-    SUPABASE_URL = 'http://127.0.0.1:54321'
-    // Jenkins credentials (Manage Jenkins > Credentials):
-    //   supabase-db-url          (secret text) e.g. postgresql://postgres:postgres@host.docker.internal:54322/postgres
-    //   supabase-publishable-key (secret text)
-    SUPABASE_DB_URL           = credentials('supabase-db-url')
-    SUPABASE_PUBLISHABLE_KEY  = credentials('supabase-publishable-key')
+    PUSH_REGISTRY = 'registry.kube-system.svc.cluster.local:80'   // in-cluster registry addon
+    PULL_REGISTRY = 'localhost:5000'                                // same registry, as seen by the node
+    TAG           = "${env.BUILD_NUMBER}"
   }
 
   options {
     timestamps()
     disableConcurrentBuilds()
+    buildDiscarder(logRotator(numToKeepStr: '20'))
   }
 
   stages {
-    stage('Install tooling') {
-      steps {
-        sh 'npm ci'
-      }
-    }
-
     stage('Database migrations') {
       steps {
-        // Applies any new files in supabase/migrations to the target DB.
-        sh 'npx supabase db push --db-url "$SUPABASE_DB_URL" --include-all'
+        sh 'npm ci --no-audit --no-fund'
+        sh 'npx supabase db push --db-url "$SUPABASE_DB_URL" --include-all --yes'
       }
     }
 
-    stage('Frontend: lint & build') {
-      when { expression { fileExists('frontend/package.json') } }
+    stage('Build images') {
       steps {
-        dir('frontend') {
-          sh 'npm ci'
-          sh 'npm run lint --if-present'
-          sh 'npm test --if-present'
+        script {
+          def built = []
+          for (app in APPS) {
+            if (!fileExists("${app}/Dockerfile") || !fileExists("${app}/package.json")) {
+              echo "Skipping ${app}: no app code yet"
+              continue
+            }
+            container('kaniko') {
+              sh """
+                /kaniko/executor \
+                  --context=dir://\$WORKSPACE/${app} \
+                  --dockerfile=\$WORKSPACE/${app}/Dockerfile \
+                  --destination=\$PUSH_REGISTRY/pharmacy-${app}:\$TAG \
+                  --build-arg VITE_SUPABASE_URL=\$VITE_SUPABASE_URL \
+                  --build-arg VITE_SUPABASE_PUBLISHABLE_KEY=\$VITE_SUPABASE_PUBLISHABLE_KEY \
+                  --insecure --skip-tls-verify --cache=true --cache-repo=\$PUSH_REGISTRY/cache
+              """
+            }
+            built << app
+          }
+          env.BUILT_APPS = built.join(' ')
         }
       }
     }
 
-    stage('Docker image') {
-      when { expression { fileExists('frontend/package.json') } }
+    stage('Deploy') {
+      when { expression { env.BUILT_APPS?.trim() } }   // job only tracks main
       steps {
-        sh '''
-          docker build -t "$IMAGE" \
-            --build-arg VITE_SUPABASE_URL="$SUPABASE_URL" \
-            --build-arg VITE_SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY" \
-            frontend
-          minikube image load "$IMAGE"
-        '''
-      }
-    }
-
-    stage('Deploy to minikube') {
-      when {
-        allOf {
-          branch 'main'
-          expression { fileExists('frontend/package.json') }
+        container('kubectl') {
+          sh '''
+            for app in $BUILT_APPS; do
+              sed "s|image: IMAGE|image: $PULL_REGISTRY/pharmacy-$app:$TAG|" k8s/apps/$app.yaml | kubectl apply -f -
+              kubectl -n pharmacy rollout status deployment/pharmacy-$app --timeout=180s
+            done
+          '''
         }
-      }
-      steps {
-        sh '''
-          kubectl apply -f k8s/frontend.yaml
-          kubectl -n pharmacy set image deployment/pharmacy-frontend web="$IMAGE"
-          kubectl -n pharmacy rollout status deployment/pharmacy-frontend --timeout=120s
-        '''
       }
     }
   }
 
   post {
-    success { echo "Deployed ${env.IMAGE}. Open: minikube service -n pharmacy pharmacy-frontend --url" }
-    failure { echo 'Build failed - check the stage logs above.' }
+    success { echo "Done. Built: ${env.BUILT_APPS ?: 'nothing (migrations only)'}" }
   }
 }
