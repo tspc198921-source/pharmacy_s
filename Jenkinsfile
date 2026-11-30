@@ -79,7 +79,8 @@ spec:
                   --destination=\$PUSH_REGISTRY/pharmacy-${app}:\$TAG \
                   --build-arg VITE_SUPABASE_URL=\$VITE_SUPABASE_URL \
                   --build-arg VITE_SUPABASE_PUBLISHABLE_KEY=\$VITE_SUPABASE_PUBLISHABLE_KEY \
-                  --insecure --skip-tls-verify --cache=true --cache-repo=\$PUSH_REGISTRY/cache
+                  --insecure --skip-tls-verify --cache=true --cache-repo=\$PUSH_REGISTRY/cache \
+                  --cleanup   # reset the container FS so the next app can be built in the same pod
               """
             }
             built << app
