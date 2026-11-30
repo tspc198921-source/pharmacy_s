@@ -50,6 +50,11 @@ helm upgrade --install jenkins jenkins/jenkins -n jenkins -f k8s/jenkins/values.
 kubectl apply -f k8s/jenkins/rbac.yaml
 ```
 
+## After a PC restart
+
+Start Docker Desktop, then run `.\scripts\start-cluster.ps1`. It starts minikube, waits for all pods
+and opens `minikube tunnel` in an admin window. All data (database, images, Jenkins) is kept in volumes.
+
 ## Accessing the apps
 
 Run `minikube tunnel` (keep it open) and add to `C:\Windows\System32\drivers\etc\hosts`:
