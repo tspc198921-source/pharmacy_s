@@ -24,7 +24,15 @@ spec:
       envFrom:
         - secretRef:
             name: pharmacy-ci
-    - name: kaniko
+    # one kaniko container per app: kaniko alters its own container FS, so it can only build once
+    - name: kaniko-frontend
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug
+      command: ["sleep"]
+      args: ["infinity"]
+      envFrom:
+        - secretRef:
+            name: pharmacy-ci
+    - name: kaniko-admin
       image: gcr.io/kaniko-project/executor:v1.23.2-debug
       command: ["sleep"]
       args: ["infinity"]
@@ -71,7 +79,7 @@ spec:
               echo "Skipping ${app}: no app code yet"
               continue
             }
-            container('kaniko') {
+            container("kaniko-${app}") {
               sh """
                 /kaniko/executor \
                   --context=dir://\$WORKSPACE/${app} \
@@ -79,8 +87,7 @@ spec:
                   --destination=\$PUSH_REGISTRY/pharmacy-${app}:\$TAG \
                   --build-arg VITE_SUPABASE_URL=\$VITE_SUPABASE_URL \
                   --build-arg VITE_SUPABASE_PUBLISHABLE_KEY=\$VITE_SUPABASE_PUBLISHABLE_KEY \
-                  --insecure --skip-tls-verify --cache=true --cache-repo=\$PUSH_REGISTRY/cache \
-                  --cleanup   # reset the container FS so the next app can be built in the same pod
+                  --insecure --skip-tls-verify --cache=true --cache-repo=\$PUSH_REGISTRY/cache
               """
             }
             built << app
