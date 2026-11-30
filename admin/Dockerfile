@@ -1,6 +1,8 @@
 # Builds the Lovable-generated Vite/React app and serves it with nginx.
 FROM node:22-alpine AS build
 WORKDIR /app
+# Match the npm that writes package-lock.json locally (npm 10's ci misreads npm 12 lockfiles)
+RUN npm install -g npm@12.0.2
 COPY package*.json ./
 RUN npm ci
 COPY . .
