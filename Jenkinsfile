@@ -55,7 +55,10 @@ spec:
     stage('Database migrations') {
       steps {
         sh 'npm ci --no-audit --no-fund'
-        sh 'npx supabase db push --db-url "$SUPABASE_DB_URL" --include-all --yes'
+        // shebang without -x so the DB URL (contains the password) is not echoed into the log
+        sh '''#!/bin/sh -e
+          npx supabase db push --db-url "$SUPABASE_DB_URL" --include-all --yes
+        '''
       }
     }
 
