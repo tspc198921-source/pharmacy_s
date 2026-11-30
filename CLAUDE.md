@@ -26,3 +26,5 @@ After a PC restart: `.\scripts\start-cluster.ps1` (Docker Desktop must be runnin
 ## Status (2026-11-30)
 - Done and verified: minikube; Supabase + Jenkins via Helm; schema; storefront (shop.local) and admin (admin.local)
   deployed by Jenkins build #8; signup + checkout e2e OK.
+- 2026-12-01: 100-medicine catalog (migration 20261201000000) with detail fields; storefront detail page
+  and admin form updated (Jenkins build #13). Lovable is on the free plan (5 credits/day) — batch requests.
