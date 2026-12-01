@@ -27,6 +27,9 @@ Repo is public: never put passwords or keys in this file — only where to find 
 
 ### Where the credentials are (not stored in git)
 
+**All logins and passwords are collected in `C:SERSDMINDESKTOPSIDORA PROJECTSPHARMACYEDENTIALS.TXT`** (OUTSIDE THE REPO, LOCAL ONLY).
+
+
 | What | Where |
 |---|---|
 | Admin panel user `admin@pharmacy.local` | password was given in chat; can be reset in Supabase (auth.users) |
@@ -84,3 +87,4 @@ pack size, description, indications, dosage, side effects, contraindications, st
 | 2026-12-01 | 100 real medicines with full details (migration `20261201000000_medicine_catalog.sql`); storefront medicine detail page (Lovable); admin form fields. |
 | 2026-12-01 | Photos for all 100 medicines: 69 openly licensed (Wikimedia Commons, Openverse/Flickr, DailyMed), 31 via web search. Credits shown under the photo. Every photo reviewed visually. |
 | 2026-12-01 | Checkpoint file `HISTORY.md` created. |
+| 2026-12-01 | `credentials.txt` (all logins, local only, outside the repo) created; all logins verified. |
