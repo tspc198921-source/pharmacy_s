@@ -20,7 +20,8 @@ Pharmacy online shop: local Supabase backend, Lovable-generated React frontend, 
 - Dockerfiles install npm 12.0.2 to match lockfiles written locally; one kaniko container per app in the Jenkinsfile.
 
 ## Working rule
-After every finished task: update memory + this status section, commit & push, and confirm the stack is shutdown-safe.
+After every finished task: update memory + this status section + `HISTORY.md` (checkpoint/log), commit & push,
+and confirm the stack is shutdown-safe. Read `HISTORY.md` first when resuming.
 After a PC restart: `.\scripts\start-cluster.ps1` (Docker Desktop must be running).
 
 ## Status (2026-11-30)
