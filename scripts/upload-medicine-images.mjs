@@ -29,7 +29,8 @@ for (const [slug, c] of Object.entries(credits)) {
   if (!up.ok) throw new Error(`upload ${slug}: ${up.status} ${await up.text()}`);
 
   const author = c.author.replace(/\s*\((talk|contribs)\)/gi, '').trim() || 'Unknown';
-  const credit = c.creditText ?? `Photo: ${author}, ${c.license}, via ${c.via ?? 'Wikimedia Commons'}`;
+  const license = /^(BY|CC0|PDM)/i.test(c.license) ? `CC ${c.license}` : c.license;   // Openverse omits "CC"
+  const credit = c.creditText ?? `Photo: ${author}, ${license}, via ${c.via ?? 'Wikimedia Commons'}`;
   const patch = await fetch(`${api}/rest/v1/products?slug=eq.${encodeURIComponent(slug)}`, {
     method: 'PATCH',
     headers: { ...auth, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
