@@ -28,3 +28,6 @@ After a PC restart: `.\scripts\start-cluster.ps1` (Docker Desktop must be runnin
   deployed by Jenkins build #8; signup + checkout e2e OK.
 - 2026-12-01: 100-medicine catalog (migration 20261201000000) with detail fields; storefront detail page
   and admin form updated (Jenkins build #13). Lovable is on the free plan (5 credits/day) — batch requests.
+- 2026-12-01: photos for all 100 medicines (`supabase/seed-images/`, uploaded by Jenkins stage "Product photos").
+  31 of them (credits.json `webSourced: true`) are NOT openly licensed — replace before publishing the shop.
+  Small storefront edits can be committed straight to the Lovable repo (set `core.autocrlf input` there), then sync.
