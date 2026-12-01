@@ -28,7 +28,8 @@ for (const [slug, c] of Object.entries(credits)) {
   });
   if (!up.ok) throw new Error(`upload ${slug}: ${up.status} ${await up.text()}`);
 
-  const credit = `Photo: ${c.author}, ${c.license}, via Wikimedia Commons`;
+  const author = c.author.replace(/\s*\((talk|contribs)\)/gi, '').trim() || 'Unknown';
+  const credit = c.creditText ?? `Photo: ${author}, ${c.license}, via ${c.via ?? 'Wikimedia Commons'}`;
   const patch = await fetch(`${api}/rest/v1/products?slug=eq.${encodeURIComponent(slug)}`, {
     method: 'PATCH',
     headers: { ...auth, 'Content-Type': 'application/json', Prefer: 'return=minimal' },

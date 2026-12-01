@@ -6,3 +6,4 @@ dist/
 *.log
 .DS_Store
 k8s/supabase/secrets.values.yaml
+supabase/seed-images/candidates/
