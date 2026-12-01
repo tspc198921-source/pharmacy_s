@@ -7,3 +7,4 @@ dist/
 .DS_Store
 k8s/supabase/secrets.values.yaml
 supabase/seed-images/candidates/
+supabase/seed-images/web-candidates/

@@ -20,7 +20,7 @@ const auth = { apikey: key, Authorization: `Bearer ${key}` };
 let ok = 0;
 for (const [slug, c] of Object.entries(credits)) {
   const path = `medicines/${c.file}`;
-  const type = c.file.endsWith('.png') ? 'image/png' : 'image/jpeg';
+  const type = c.file.endsWith('.png') ? 'image/png' : c.file.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
   const up = await fetch(`${api}/storage/v1/object/product-images/${path}`, {
     method: 'POST',
     headers: { ...auth, 'Content-Type': type, 'x-upsert': 'true', 'Cache-Control': 'max-age=86400' },
